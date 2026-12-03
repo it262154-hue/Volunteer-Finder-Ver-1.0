@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 検索よけ：検索エンジンに登録・保存しないよう伝える -->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<title>Volunteer Finder</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+/* layout: one phone-sized app; stacked .view layers for 3D page transitions; liquid blue-green, single light look */
+:root{color-scheme:light;--navy:#143f5c;--blue:#1c86d1;--teal:#13a8a0;--green:#35b673;--mint:#d9f6e8;--aqua:#dcf1fc;--paper:#f2fbf9;--ink:#1d3a4c;--sub:#64808f;--line:#dcecee;--pink:#f0688c;
+--grad:linear-gradient(120deg,#1c86d1,#13a8a0 55%,#35b673);--disp:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;--body:"Noto Sans JP","Hiragino Sans",sans-serif;--shadow:0 8px 20px rgba(20,100,120,.13)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(150deg,#cbe9fb,#e6f8f4 55%,#cdf0da);color:var(--ink);font:14px/1.6 var(--body);display:grid;place-items:center;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid #0b5fa5;outline-offset:2px}
+h1,h2,h3{font-family:var(--disp);color:var(--navy);margin:0;line-height:1.35;text-wrap:balance}
+h2{font-size:21px}h3{font-size:15px}
+svg{display:block}
+#app{width:100%;height:100%;background:var(--paper);display:flex;flex-direction:column;overflow:hidden;position:relative;isolation:isolate}
+@media(min-width:600px){#app{width:404px;height:min(860px,calc(100% - 32px));border:9px solid #123a52;border-radius:48px;box-shadow:0 30px 60px rgba(18,70,90,.3)}}
+header{display:flex;align-items:center;gap:8px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);flex:none;position:relative;z-index:3}
+.brand{font:800 17px/1 var(--disp);color:var(--navy);flex:1;min-width:0}
+.icbtn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--aqua);color:var(--navy);position:relative;flex:none;overflow:hidden}
+.dot{position:absolute;top:7px;right:8px;width:9px;height:9px;border-radius:50%;background:var(--pink);border:2px solid #fff;animation:beat 1.4s infinite}
+@keyframes beat{50%{scale:1.5}}
+#stage{flex:1;position:relative;min-height:0;perspective:1100px;overflow:hidden}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;background:var(--paper);backface-visibility:hidden}
+.pad{padding:16px;display:flex;flex-direction:column;gap:16px}
+.center{text-align:center;align-items:center}
+nav{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding:6px 0 8px;flex:none;position:relative;z-index:3}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:700;color:#8aa3b0;position:relative;transition:color .3s}
+nav button span{width:40px;height:28px;display:grid;place-items:center;position:relative;transition:translate .35s cubic-bezier(.3,2,.5,1)}
+nav button[aria-current=page]{color:var(--navy)}
+nav button[aria-current=page] span{translate:0 -3px;color:#fff}
+#goo{position:absolute;top:5px;left:0;width:20%;height:31px;pointer-events:none;transition:translate .5s cubic-bezier(.4,1.5,.5,1)}
+#goo i{display:block;width:46px;height:31px;margin:auto;background:var(--grad);border-radius:46% 54% 50% 50%/55% 50% 50% 45%;animation:morph 3s ease-in-out infinite alternate}
+@keyframes morph{50%{border-radius:58% 42% 44% 56%/46% 60% 40% 54%}100%{border-radius:44% 56% 60% 40%/54% 44% 56% 46%}}
+.blob{position:absolute;border-radius:46% 54% 50% 50%/55% 50% 50% 45%;animation:morph 5s ease-in-out infinite alternate,float 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes float{to{translate:14px 22px;rotate:30deg}}
+.hero{position:relative;background:linear-gradient(160deg,#bfe4fb,#d6f6ea);padding:18px 18px 0;overflow:hidden}
+.hero h1{font-size:22px;position:relative;z-index:2}
+.hero .stagearea{display:flex;align-items:flex-end;justify-content:center;height:160px;position:relative;z-index:1}
+.wave{position:absolute;left:0;bottom:-1px;width:200%;height:34px;animation:sea 8s linear infinite}
+.wave.b{animation-duration:13s;animation-direction:reverse;opacity:.55;height:46px}
+@keyframes sea{to{translate:-50% 0}}
+.slime{touch-action:none;cursor:grab;overflow:visible;flex:none}
+.chibi{overflow:visible;flex:none}
+.chibi .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{0%,93%,100%{scale:1 1}96%{scale:1 .1}}
+.chibi .arm{transform-box:view-box;transform-origin:88px 108px;animation:wave 1.3s ease-in-out infinite alternate}
+@keyframes wave{from{rotate:-9deg}to{rotate:16deg}}
+.chibi .all{animation:bob 2.4s ease-in-out infinite alternate}
+@keyframes bob{to{translate:0 -3px}}
+.big{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:24px;padding:14px 16px;box-shadow:var(--shadow);background:#fff;position:relative;overflow:hidden}
+.big b{font:800 16px var(--disp);display:block}
+.big small{color:var(--sub);font-size:12px;display:block}
+.time{background:var(--grad);background-size:180% 100%;color:#fff;animation:flow 5s ease-in-out infinite alternate}
+@keyframes flow{to{background-position:100% 0}}
+.time small{color:#eefffa}
+.badgeic{width:46px;height:46px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.24);border-radius:46% 54% 50% 50%/55% 50% 50% 45%;animation:morph 3.5s ease-in-out infinite alternate}
+.grow{flex:1;min-width:0}
+.say{display:flex;align-items:flex-end;gap:8px}
+.bubble{position:relative;background:#fff;border-radius:18px;padding:10px 14px;font:700 13.5px/1.6 var(--disp);color:var(--navy);box-shadow:var(--shadow);margin-bottom:14px;flex:1;min-width:0;animation:boing .6s cubic-bezier(.3,1.8,.5,1) .15s backwards;transform-origin:0 100%}
+.bubble::before{content:"";position:absolute;left:-8px;bottom:12px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+@keyframes boing{from{scale:.4;opacity:0}}
+.ring{position:relative;height:130px;perspective:700px;touch-action:pan-y;cursor:grab;margin:-4px -16px;overflow:hidden;user-select:none}
+.drum{position:absolute;left:50%;top:18px;width:0;height:92px;transform-style:preserve-3d}
+.face{position:absolute;left:-46px;width:92px;height:92px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:700;background:var(--t);color:var(--navy);border:2px solid #fff;box-shadow:var(--shadow)}
+.face svg{color:var(--c)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.link{color:#0f6fb0;font-weight:700;font-size:12px}
+.hscroll{display:flex;gap:12px;overflow-x:auto;margin:-8px -16px 0;padding:8px 16px 16px;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:16px}
+.hscroll .card{flex:0 0 228px;scroll-snap-align:start}
+.card{position:relative;background:#fff;border-radius:22px;box-shadow:var(--shadow);min-width:0}
+.tilt{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .45s cubic-bezier(.3,1.6,.5,1),box-shadow .3s;transform-style:preserve-3d}
+.tilt.live{transition:transform .08s;box-shadow:0 18px 30px rgba(20,100,120,.24)}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),transparent 55%);opacity:0;transition:opacity .3s}
+.tilt.live::after{opacity:1}
+.card>.open{display:block;width:100%;text-align:left;border-radius:22px;overflow:hidden}
+.art{width:100%;height:110px}
+.art .float{animation:bob 2.2s ease-in-out infinite alternate}
+.card .info{padding:10px 12px 12px}
+.card h3{font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:2px 10px;color:var(--sub);font-size:11.5px;margin:4px 0}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:10.5px;font-weight:700;border-radius:20px;padding:1px 8px;background:var(--mint);color:#16704a}
+.tag.f{background:#d6f3f2;color:#0c6e69}.tag.s{background:var(--aqua);color:#15639b}.tag.h{background:var(--navy);color:#fff}
+.fav{position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#9fb5c1;box-shadow:var(--shadow);transform:translateZ(30px)}
+.fav[aria-pressed=true]{color:var(--pink)}.fav[aria-pressed=true] svg{fill:currentColor}
+.list{display:flex;flex-direction:column;gap:14px}
+.panel{background:#fff;border-radius:22px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.lab{font-size:11.5px;font-weight:700;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{position:relative;overflow:hidden;border-radius:20px;padding:6px 14px;background:var(--aqua);font-weight:700;font-size:12.5px;transition:background .25s,color .25s,box-shadow .25s}
+.chip[aria-pressed=true]{background:var(--grad);color:#fff;box-shadow:0 5px 12px rgba(19,168,160,.4)}
+.field{width:100%;border:2px solid var(--line);border-radius:24px;padding:10px 16px;background:#fff;min-width:0;transition:border-color .25s,box-shadow .25s}
+.field:focus{border-color:var(--teal);box-shadow:0 0 0 5px rgba(19,168,160,.18)}
+.cta{position:relative;overflow:hidden;display:block;width:100%;border-radius:28px;padding:13px;text-align:center;font:800 15px var(--disp);color:#fff;background:var(--grad);box-shadow:0 5px 0 #11748a}
+.cta:active{translate:0 4px;box-shadow:0 1px 0 #11748a}
+.ghost{position:relative;overflow:hidden;border:2px solid var(--teal);color:#0c7570;border-radius:26px;padding:8px 14px;font-weight:700;text-align:center;background:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.25;pointer-events:none}
+.part{position:absolute;pointer-events:none;z-index:20;left:0;top:0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fact{position:relative;background:#fff;border-radius:18px;padding:10px;box-shadow:var(--shadow);min-width:0}
+.fact svg{color:var(--teal);margin-bottom:2px}.fact b{display:block;font-size:13px}
+.detail .art{height:190px}
+.back{display:flex;align-items:center;gap:4px;font-weight:700;color:#0f6fb0;align-self:flex-start}
+.tube{height:14px;border-radius:9px;background:var(--line);overflow:hidden}
+.tube i{display:block;height:100%;border-radius:9px;background:var(--grad);transition:width .7s cubic-bezier(.3,1.7,.5,1)}
+.opt{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:20px;padding:11px 14px;font-weight:700;transition:border-color .2s,background .2s,translate .2s}
+.opt:hover{border-color:var(--teal);translate:5px 0}
+.opt.sel{background:var(--mint);border-color:var(--green)}
+.opt em{font-style:normal;font-size:20px}
+.flip{width:100%;height:270px;perspective:900px}
+.flipin{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.4,.5,1);animation:spin 1.1s cubic-bezier(.2,1.2,.4,1) backwards}
+.flip.on .flipin{transform:rotateY(180deg)}
+@keyframes spin{from{transform:rotateY(-540deg) scale(.3)}}
+.side{position:absolute;inset:0;border-radius:28px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;background:var(--grad);color:#fff;box-shadow:var(--shadow)}
+.side h2{color:#fff}.side.b{transform:rotateY(180deg);background:#fff;color:var(--ink)}.side.b h2{color:var(--navy)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{position:relative;background:#fff;border-radius:22px;text-align:center;padding:12px;box-shadow:var(--shadow)}
+.stat b{font:800 32px var(--disp);color:#0f6fb0;font-variant-numeric:tabular-nums}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:10.5px;font-weight:700}
+.badges i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;margin:0 auto 4px;font-style:normal;font-size:25px;background:var(--mint);box-shadow:inset 0 0 0 3px var(--green)}
+.badges .off{color:#8fa6b2}.badges .off i{filter:grayscale(1);opacity:.4}
+.item{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}.item:last-child{border:0;padding:0}
+.chat{display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:8px 13px;border-radius:18px;background:#fff;box-shadow:var(--shadow);align-self:flex-start;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--blue);color:#fff}
+.msg.new{animation:boing .5s cubic-bezier(.3,1.7,.5,1) backwards}
+.msg.new+.msg.new{animation-delay:.7s}
+.composer{display:flex;gap:8px}
+.note{font-size:11px;color:var(--sub);text-align:center;margin:0}
+.login{min-height:100%;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(170deg,#d3eefd,#f2fbf9 55%,#d5f5e2);gap:12px}
+.login>*{position:relative}.login>.blob{position:absolute}
+.logo{display:flex;align-items:center;gap:8px;justify-content:center;font:800 24px/1.1 var(--disp);color:var(--navy)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:26px;padding:4px;width:100%;box-shadow:var(--shadow)}
+.tabs button{border-radius:22px;padding:7px;font-weight:700;transition:background .3s,color .3s}
+.tabs [aria-pressed=true]{background:var(--navy);color:#fff}
+.form{display:flex;flex-direction:column;gap:10px;width:100%;text-align:left}
+.buddies{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.buddy{position:relative;background:#fff;border:3px solid transparent;border-radius:20px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:12px;font-weight:700;transition:border-color .25s,translate .3s cubic-bezier(.3,2,.5,1)}
+.buddy[aria-pressed=true]{border-color:var(--teal);background:var(--mint);translate:0 -6px}
+.err{color:#b8284d;font-weight:700;font-size:12.5px;margin:0;min-height:1.2em}
+#toast{position:absolute;left:16px;right:16px;bottom:86px;background:var(--navy);color:#fff;border-radius:18px;padding:10px 14px;text-align:center;font-weight:700;z-index:15;animation:boing .4s cubic-bezier(.3,1.8,.5,1)}
+#wipe{position:absolute;width:40px;height:40px;margin:-20px;border-radius:44% 56% 52% 48%;background:var(--grad);pointer-events:none;z-index:25}
+#tour{position:absolute;inset:0;z-index:30;overflow:hidden}
+#hole{position:absolute;border-radius:24px;box-shadow:0 0 0 2000px rgba(8,40,60,.7),0 0 0 4px #7ff0c4 inset;transition:all .55s cubic-bezier(.4,1.3,.5,1)}
+#coach{position:absolute;left:14px;right:14px;background:#fff;border-radius:24px;padding:12px 14px 14px;box-shadow:0 12px 30px rgba(0,0,0,.25);transition:top .55s cubic-bezier(.4,1.3,.5,1)}
+#coach .say .bubble{box-shadow:none;background:var(--aqua)}#coach .bubble::before{border-right-color:var(--aqua)}
+#coach .cta{width:auto;padding:8px 22px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header><span id="hlogo"></span><div class="brand">Volunteer Finder</div><button class="icbtn" data-go="notice" aria-label="お知らせ" id="bell"></button></header>
+ <div id="stage"></div>
+ <nav aria-label="メニュー"><div id="goo"><i></i></div></nav>
+</div>
+<script>
+const P={home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',spark:'<path d="M12 3l2.2 6.3L21 12l-6.8 2.700L12 21l-2.2-6.3L3 12l6.8-2.700z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/>',bell:'<path d="M6 17V11a6 6 0 0112 0v6l2 1H4zM10 21h4"/>',heart:'<path d="M12 20S3 15 3 8.500C3 4 9 3 12 7c3-4 9-3 9 1.500C21 15 12 20 12 20z"/>',pin:'<path d="M12 21s7-6.500 7-12a7 7 0 10-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="9" r="2.500"/>',cal:'<rect x="4" y="5" width="16" height="16" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',people:'<circle cx="9" cy="8" r="3.500"/><path d="M2 20c1-6 13-6 14 0M16 5a3.500 3.500 0 010 6.500M18 15c3 .8 4 2.500 4 5"/>',bag:'<rect x="4" y="8" width="16" height="13" rx="3"/><path d="M9 8V5h6v3"/>',leaf:'<path d="M5 19C4 9 11 4 20 4c0 10-6 16-15 15zM5 19l8-8"/>',paw:'<circle cx="6" cy="11" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="15" cy="6" r="2"/><circle cx="19" cy="11" r="2"/><path d="M7 18c0-3 3-6 5.500-6s5.500 3 5.500 6-3 2-5.500 1.500C10 20 7 21 7 18z"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14c2 3 6 3 8 0M9 9v1M15 9v1"/>',cup:'<path d="M4 9h13v5a6 6 0 01-6 6h-1a6 6 0 01-6-6zM17 11h1a3 3 0 010 6h-2M8 3v3M12 3v3"/>',flag:'<path d="M5 21V4h12l-2 4 2 4H5"/>',hands:'<path d="M12 20l-7-7a4 4 0 017-5 4 4 0 017 5z"/><path d="M8 12l3 3 5-5"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c-5 5-5 13 0 18 5-5 5-13 0-18"/>',help:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.500 5.500l3.700 3.700M14.800 14.800l3.700 3.700M18.500 5.500l-3.700 3.700M9.200 14.800l-3.700 3.700"/>'};
+const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+const CAT={env:['環境保護','leaf','#3d9a55','#e3f4e2'],kid:['子ども支援','smile','#e0607f','#ffe7ee'],old:['高齢者支援','cup','#c77b1e','#ffefd8'],pet:['動物保護','paw','#8a62c4','#f0e8fb'],town:['地域活動','flag','#b78a00','#fff4c7'],care:['福祉','hands','#1f918c','#dcf4f2'],world:['国際協力','globe','#2a7fd0','#e2f0fc'],relief:['災害支援','help','#d2602c','#ffe9de']};
+// 掲載データはすべて架空のサンプル
+const A=[
+['a1','公園の清掃活動','env','渋谷区','2026-12-13','13:00',2,10,'軍手・飲み物',1,1,1,0,'move','みどりの会'],
+['a2','海岸のごみ拾い','env','江ノ島','2026-12-05','10:00',2,20,'歩きやすい靴',1,1,1,0,'move','うみまもり隊'],
+['a3','子ども食堂の配膳','kid','世田谷区','2026-12-09','17:00',2,6,'エプロン',1,1,1,0,'talk','ひだまり食堂'],
+['a4','放課後の学習サポート','kid','杉並区','2026-12-08','17:00',1,4,'筆記用具',1,0,1,0,'talk','まなびの部屋'],
+['a5','保護猫シェルターのお手伝い','pet','練馬区','2026-12-12','10:00',3,5,'汚れてもよい服',1,0,1,0,'quiet','ねこの家'],
+['a6','おしゃべりカフェの話し相手','old','板橋区','2026-12-06','14:00',2,6,'特になし',1,1,1,0,'talk','つむぎ会'],
+['a7','冬まつりの運営サポート','town','台東区','2026-12-19','13:00',4,15,'防寒着',1,1,1,0,'make','商店街 実行チーム'],
+['a8','外国人向け日本語おしゃべり会','world','新宿区','2026-12-12','17:00',1,8,'特になし',1,1,1,0,'talk','にほんご広場'],
+['a9','点字カードづくり','care','文京区','2026-12-20','10:00',2,8,'特になし',1,1,1,0,'make','てとて工房'],
+['a10','寄付品の仕分け','relief','江東区','2026-12-05','14:00',3,12,'軍手',1,1,0,0,'move','そなえネット'],
+['a11','イベントチラシのデザイン','town','オンライン','2026-12-16','17:00',1,3,'パソコン',0,0,1,1,'pc','まちの広報室'],
+['a12','朝の花壇のお手入れ','env','渋谷区','2026-12-06','09:00',1,6,'軍手',1,1,1,0,'make','はなまる緑化']
+].map(a=>({id:a[0],name:a[1],cat:a[2],area:a[3],date:a[4],start:a[5],h:a[6],cap:a[7],bring:a[8],beg:a[9],friend:a[10],stu:a[11],online:a[12],style:a[13],org:a[14]}));
+const DESC={env:'まちや自然をきれいにする活動です。',kid:'子どもたちが安心して過ごせる場を支えます。',old:'地域の高齢者と楽しく交流します。',pet:'動物たちの暮らしを支えます。',town:'地域をにぎやかにする活動です。',care:'誰もが暮らしやすい社会を支えます。',world:'国や言葉をこえて交流します。',relief:'もしもの時に役立つ支援です。'};
+const byId=id=>A.find(a=>a.id===id);
+const dow=d=>'日月火水木金土'[new Date(d+'T00:00').getDay()];
+const md=d=>{const [,m,x]=d.split('-');return `${+m}/${+x}(${dow(d)})`};
+const end=a=>`${String(+a.start.slice(0,2)+a.h).padStart(2,'0')}:00`;
+const dur=h=>h>=4?'半日':h+'時間';
+const slot=a=>+a.start.slice(0,2)<12?'午前':+a.start.slice(0,2)<17?'午後':'夕方';
+const dayType=a=>({土:'土曜日',日:'日曜日'})[dow(a.date)]||'平日';
+
+const Q=[
+['どんな活動が気になる？',[['🌳','自然や環境を守る','env'],['🧒','子どもと関わる','kid'],['🍵','高齢者を支える','old'],['🐾','動物を助ける','pet'],['🏮','地域のイベント','town'],['🌏','国際交流','world']]],
+['好きなのはどれ？',[['💬','人と話す','talk'],['🏃','体を動かす','move'],['✂️','作る・準備する','make'],['💻','パソコン作業','pc'],['📚','静かにコツコツ','quiet']]],
+['だれと参加したい？',[['🙂','一人で','solo'],['👫','友達と','friend'],['👪','家族と','family'],['🤝','どちらでも','any']]],
+['参加できる時間は？',[['⏱️','1時間くらい',1],['🕑','2〜3時間',3],['🌤️','半日',4],['☀️','1日',8]]],
+['ボランティア経験は？',[['🌱','はじめて',0],['🌿','数回ある',1],['🌳','定期的にしている',2]]]];
+const TYPE={env:'自然・環境サポート',kid:'こども応援',old:'ぬくもり交流',pet:'どうぶつサポート',town:'まち盛り上げ',world:'国際交流'};
+function recommend(){const [c,st,w,h,exp]=S.type;return A.map(a=>({a,s:(a.cat===c?10:0)+(a.style===st?3:0)+(w==='friend'&&a.friend?3:0)+(a.h<=h?2:-2)+(exp===0&&a.beg?2:0)})).sort((x,y)=>y.s-x.s).slice(0,3).map(x=>x.a)}
+
+// キャラクターはすべてこのアプリ用に描いたSVG
+let uid=0;
+const BUDDY={puru:'ぷるん',sora:'ソラ',midori:'ミドリ'};
+function chibi(who,mood='happy',w=110){
+const g=who==='midori',hair=g?'#2f6d63':'#25496b',hoodie=g?'#35b673':'#1c86d1',dark=g?'#238a55':'#12679f';
+const eyes=mood==='joy'?`<path d="M41 66q6-8 12 0M67 66q6-8 12 0" fill="none" stroke="#243746" stroke-width="3.500" stroke-linecap="round"/>`
+:`<g class="eyes"><ellipse cx="47" cy="65" rx="5" ry="7" fill="#243746"/><ellipse cx="73" cy="65" rx="5" ry="7" fill="#243746"/><circle cx="49" cy="62" r="2.200" fill="#fff"/><circle cx="75" cy="62" r="2.200" fill="#fff"/></g>`;
+const mouth=mood==='think'?'<circle cx="62" cy="79" r="3" fill="#a8505a"/>':'<path d="M52 75q8 13 16 0z" fill="#d95f6c" stroke="#8d3b46" stroke-width="1.500" stroke-linejoin="round"/>';
+return `<svg class="chibi" width="${w}" viewBox="0 0 120 140" role="img" aria-label="${BUDDY[who]}"><g class="all">
+${g?`<path d="M22 58C18 14 102 14 98 58q2 28 8 38-18 6-26-6H40q-8 12-26 6 6-10 8-38z" fill="${hair}"/>`:''}
+<path d="M28 140q0-44 32-44t32 44z" fill="${hoodie}"/><path d="M42 100q18 20 36 0l-6-6H48z" fill="${dark}"/><path d="M52 108v14M68 108v14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+<g class="arm"><path d="M86 112q18-6 17-30" fill="none" stroke="${hoodie}" stroke-width="13" stroke-linecap="round"/><circle cx="103" cy="78" r="8.500" fill="#ffddc4"/></g>
+<circle cx="25" cy="66" r="7" fill="#ffddc4"/><circle cx="95" cy="66" r="7" fill="#ffddc4"/>
+<ellipse cx="60" cy="60" rx="35" ry="34" fill="#ffe5d0"/>
+<path d="${g?'M24 62C18 16 102 16 96 62q-12-6-18-24-16 18-54 24z':'M24 60C16 24 46 14 62 18q10-8 18-4l-4 7q24 8 20 39-10-4-14-20-6 10-20 10 6-5 6-12-14 16-44 22z'}" fill="${hair}"/>
+${g?'<path d="M82 28q4-14 18-12-2 14-18 12z" fill="#7ff0c4"/>':''}
+${eyes}${mouth}<ellipse cx="37" cy="76" rx="6" ry="3.500" fill="#ff9d9d" opacity=".6"/><ellipse cx="83" cy="76" rx="6" ry="3.500" fill="#ff9d9d" opacity=".6"/></g></svg>`}
+// ぷるん：ばね計算で形が変わるスライム
+function slime(w=170,mood='happy'){const i='sl'+(++uid);
+return `<svg class="slime" data-slime="${mood}" width="${w}" viewBox="0 0 200 180" role="img" aria-label="ぷるん（さわるとぷるぷるします）"><defs><linearGradient id="${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fe9ff"/><stop offset=".55" stop-color="#37c4c4"/><stop offset="1" stop-color="#3ac47a"/></linearGradient></defs>
+<ellipse cx="100" cy="166" rx="66" ry="8" fill="#0a5a6a" opacity=".14"/><path class="body" fill="url(#${i})"/>
+<g class="sprout"><path d="M0 4V-16" stroke="#238a55" stroke-width="5" stroke-linecap="round"/><path d="M0-14Q-26-12-24-32Q-4-32 0-14ZM0-14Q24-12 26-34Q4-34 0-14Z" fill="#45c97f"/></g>
+<ellipse class="shine" cx="66" cy="76" rx="15" ry="9" fill="#fff" opacity=".65" transform="rotate(-30 66 76)"/>
+<g class="face2">${mood==='joy'?'<path d="M66 103q9-12 18 0M116 103q9-12 18 0" fill="none" stroke="#12384a" stroke-width="5" stroke-linecap="round"/>':'<ellipse cx="76" cy="102" rx="7" ry="10" fill="#12384a"/><ellipse cx="124" cy="102" rx="7" ry="10" fill="#12384a"/><circle cx="79" cy="98" r="3" fill="#fff"/><circle cx="127" cy="98" r="3" fill="#fff"/>'}
+${mood==='think'?'<circle cx="100" cy="122" r="5" fill="#12384a"/>':'<path d="M88 116q12 17 24 0z" fill="#12384a"/>'}<ellipse cx="60" cy="119" rx="10" ry="6" fill="#ff8fae" opacity=".55"/><ellipse cx="140" cy="119" rx="10" ry="6" fill="#ff8fae" opacity=".55"/></g></svg>`}
+const mascot=(who,mood,w)=>who==='puru'?slime(w*1.25,mood):chibi(who,mood,w);
+const logo=s=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg${++uid}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1c86d1"/><stop offset="1" stop-color="#35b673"/></linearGradient></defs><path d="M24 44C8 34 3 25 4 17 6 5 19 4 24 13 29 4 42 5 44 17c1 8-4 17-20 27z" fill="url(#lg${uid})"/><path d="M24 33V22M24 26q-11 1-10-9 10-1 10 9zm0-3q11 1 11-10-11-1-11 10z" fill="#fff" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+const slimes=new WeakMap(),ptr={x:-999,y:-999};
+const N=16,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY},{passive:true});
+addEventListener('pointerdown',e=>{ptr.x=e.clientX;ptr.y=e.clientY;const s=e.target.closest('.slime');if(s)poke(s,9)});
+addEventListener('pointerup',e=>{if(e.pointerType==='touch')ptr.x=ptr.y=-999});
+function state(el){let s=slimes.get(el);if(!s){s={r:Array(N).fill(0),v:Array(N).fill(0)};slimes.set(el,s)}return s}
+function poke(el,f){const s=state(el),k=Math.random()*N|0;for(let i=0;i<N;i++)s.v[i]+=f*Math.cos((i-k)/N*Math.PI*4)}
+function tick(t){document.querySelectorAll('[data-slime]').forEach(el=>{const s=state(el),b=el.getBoundingClientRect();if(!b.width)return;
+const k=200/b.width,px=(ptr.x-b.left)*k,py=(ptr.y-b.top)*k,pts=[];
+for(let i=0;i<N;i++){const a=i/N*Math.PI*2,c=Math.cos(a),n=Math.sin(a),bx=100+c*76,by=100+n*(n>0?60:68);
+const d=Math.hypot(px-bx,py-by),push=d<62?-(62-d)*.5:0,idle=calm?0:Math.sin(t/420+i*1.15)*2.4;
+const nb=(s.r[(i+1)%N]+s.r[(i+N-1)%N])/2;
+s.v[i]=(s.v[i]+(push+idle-s.r[i])*.09+(nb-s.r[i])*.18)*.88;s.r[i]=Math.max(-34,Math.min(30,s.r[i]+s.v[i]));
+pts.push([bx+c*s.r[i],Math.min(166,by+n*s.r[i])])}
+const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];let d='M'+mid(pts[N-1],pts[0]);
+for(let i=0;i<N;i++)d+=`Q${pts[i]} ${mid(pts[i],pts[(i+1)%N])}`;
+el.querySelector('.body').setAttribute('d',d+'Z');
+const top=pts[N*3/4];el.querySelector('.sprout').setAttribute('transform',`translate(${top[0]},${top[1]+2}) rotate(${(top[0]-100)*1.5+(calm?0:Math.sin(t/500)*6)})`);
+const near=ptr.x>-900,ex=near?Math.max(-7,Math.min(7,(px-100)/18)):0,ey=near?Math.max(-5,Math.min(5,(py-100)/22)):0;
+el.querySelector('.face2').setAttribute('transform',`translate(${ex},${ey+(s.r[4]||0)*.2})`)});requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SAMPLE=[{n:'地域のお祭り運営',d:'2026-11-07',h:3,c:'town',s:1},{n:'海岸のごみ拾い',d:'2026-11-15',h:2,c:'env',s:1},{n:'公園の清掃活動',d:'2026-11-28',h:1,c:'env',s:1}];
+const fresh=(buddy='puru')=>({buddy,toured:false,fav:[],applied:[],chats:{},type:null,log:[]});
+let DB={users:{},me:null};try{DB=Object.assign(DB,JSON.parse(localStorage.getItem('vf2')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('vf2',JSON.stringify(DB))}catch(e){}};
+let S=null;
+const blank=()=>({q:'',cat:'',area:'',day:'',slot:'',h:0,beg:false,friend:false,stu:false,online:false});
+let F=blank(),page={n:'login'},quiz={i:0,ans:[]},confirmId=null,auth={tab:'new',buddy:'puru'},newMsg=false,busy=false;
+
+const match=()=>A.filter(a=>(!F.cat||a.cat===F.cat)&&(!F.area||a.area===F.area)&&(!F.day||dayType(a)===F.day)&&(!F.slot||slot(a)===F.slot)&&(!F.h||a.h<=F.h)&&['beg','friend','stu','online'].every(k=>!F[k]||a[k])&&(!F.q||(a.name+a.area+CAT[a.cat][0]+a.org).includes(F.q.trim()))).sort((x,y)=>x.date.localeCompare(y.date));
+function art(a){const [,icon,c,t]=CAT[a.cat];
+return `<svg class="art" viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="130" fill="${t}"/><circle cx="270" cy="28" r="18" fill="#fff" opacity=".9"/><g fill="#fff"><rect x="32" y="22" width="56" height="16" rx="8"/><rect x="196" y="48" width="40" height="12" rx="6"/></g><path d="M0 98Q70 62 160 92T320 82V130H0z" fill="${c}" opacity=".28"/><path d="M0 112Q90 92 180 110T320 104V130H0z" fill="${c}" opacity=".45"/><g fill="${c}" opacity=".7"><circle cx="48" cy="80" r="16"/><rect x="46" y="86" width="4" height="22"/><circle cx="278" cy="88" r="12"/><rect x="276" y="94" width="4" height="18"/></g><g class="float"><path d="M160 26c26-2 42 18 38 42s-24 38-46 34-34-24-28-46 18-29 36-30z" fill="#fff"/><g transform="translate(137 42) scale(1.9)" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[icon]}</g></g></svg>`}
+const tags=a=>`<div class="tags">${a.beg?'<span class="tag">初心者歓迎</span>':''}${a.friend?'<span class="tag f">友達OK</span>':''}${a.online?'<span class="tag s">オンライン</span>':''}<span class="tag s">${dur(a.h)}</span>${S.applied.includes(a.id)?'<span class="tag h">申込済み</span>':''}</div>`;
+const favBtn=a=>`<button class="fav" data-fav="${a.id}" aria-pressed="${S.fav.includes(a.id)}" aria-label="お気に入り">${ic('heart',19)}</button>`;
+const card=a=>`<article class="card tilt"><button class="open" data-go="detail" data-id="${a.id}">${art(a)}<div class="info"><h3>${a.name}</h3><div class="meta"><span>${md(a.date)} ${a.start}</span><span>${a.area}</span></div>${tags(a)}</div></button>${favBtn(a)}</article>`;
+const say=(text,mood='happy',w=76)=>`<div class="say">${mascot(S?S.buddy:'puru',mood,w)}<div class="bubble">${text}</div></div>`;
+const chip=(k,v,label)=>`<button class="chip" data-f="${k}" data-v="${v}" aria-pressed="${F[k]===v}">${label}</button>`;
+const back=(n='home',t='もどる')=>`<button class="back" data-go="${n}">‹ ${t}</button>`;
+const waves=c=>`<svg class="wave b" viewBox="0 0 800 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20Q100 0 200 20T400 20T600 20T800 20V46H0z" fill="#8fe0c4"/></svg><svg class="wave" viewBox="0 0 800 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16Q100 34 200 16T400 16T600 16T800 16V34H0z" fill="${c}"/></svg>`;
+
+const V={
+login:()=>{const n=auth.tab==='new',have=Object.keys(DB.users).filter(k=>DB.users[k].pin);return `<div class="pad center login">
+<i class="blob" style="width:150px;height:150px;left:-60px;top:-30px;background:#9fdcff;opacity:.6"></i><i class="blob" style="width:120px;height:120px;right:-40px;top:130px;background:#98ecc4;opacity:.6"></i><i class="blob" style="width:180px;height:180px;left:-70px;bottom:-60px;background:#a5ecd9;opacity:.5"></i>
+<div class="logo">${logo(40)}<span>Volunteer Finder</span></div>
+<div style="display:flex;align-items:flex-end;justify-content:center">${chibi('sora','happy',82)}${slime(150)}${chibi('midori','joy',82)}</div>
+<div class="tabs"><button data-tab="new" aria-pressed="${n}">はじめて登録</button><button data-tab="in" aria-pressed="${!n}">ログイン</button></div>
+<form class="form" id="af" novalidate>
+<label class="lab" for="un">ニックネーム</label><input class="field" id="un" maxlength="12" autocomplete="off" placeholder="例：はる" value="${!n&&have.length?esc(have[have.length-1]):''}">
+<label class="lab" for="pin">体験用の暗証番号（数字4けた）</label><input class="field" id="pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000" style="-webkit-text-security:disc">
+${n?`<span class="lab">相棒をえらぼう</span><div class="buddies">${Object.entries(BUDDY).map(([k,v])=>`<button type="button" class="buddy" data-buddy="${k}" aria-pressed="${auth.buddy===k}">${k==='puru'?slime(78):chibi(k,'happy',58)}${v}</button>`).join('')}</div>`:''}
+<p class="err" id="err" role="alert"></p><button class="cta" id="go">${n?'登録してはじめる':'ログイン'}</button></form>
+<button class="link" data-act="guest">ゲストで試してみる</button>
+<p class="note">体験版です。情報はこの端末にだけ保存されます。<br>ほかで使っている暗証番号は入れないでください。</p></div>`},
+
+home:()=>`<div class="hero"><h1>${esc(DB.me)}さん、<br>今日はなにする？</h1><div class="stagearea">${S.buddy==='puru'?`${chibi('sora','happy',84)}${slime(180)}${chibi('midori','happy',84)}`:`${slime(120)}${chibi(S.buddy,'joy',128)}${slime(70,'joy')}`}</div>${waves('#f2fbf9')}</div>
+<div class="pad">
+<button class="big time tilt" id="t-time" data-go="time"><span class="badgeic">${ic('clock',28)}</span><span class="grow"><b>スキマ時間で探す</b><small>空いている曜日と時間を選ぶだけ</small></span>›</button>
+<button class="big tilt" id="t-quiz" data-act="${S.type?'result':'quiz'}"><span class="badgeic" style="background:var(--mint);color:#16704a">${ic('spark',28)}</span><span class="grow"><b>${S.type?TYPE[S.type[0]]+'タイプ':'ボランティア診断'}</b><small>${S.type?'あなたへのおすすめを見る':'5問であなたに合う活動がわかる'}</small></span>›</button>
+<div id="t-ring"><h3>くるっと回してジャンル選び</h3><div class="ring" id="ring"><div class="drum" id="drum">${Object.entries(CAT).map(([k,c],i)=>`<button class="face" style="--t:${c[3]};--c:${c[2]};transform:rotateY(${i*45}deg) translateZ(128px)" data-cat="${k}">${ic(c[1],32)}${c[0]}</button>`).join('')}</div></div>
+<div class="row" style="justify-content:center;gap:24px"><button class="chip" data-turn="1" aria-label="左に回す">‹</button><button class="chip" data-turn="-1" aria-label="右に回す">›</button></div></div>
+<div class="row"><h3>おすすめ</h3><button class="link" data-act="all">すべて見る</button></div>
+<div class="hscroll">${(S.type?recommend():[byId('a1'),byId('a3'),byId('a8'),byId('a2')]).map(card).join('')}</div>
+<div class="row"><h3>友達と行ける</h3><button class="link" data-act="friends">すべて見る</button></div>
+<div class="hscroll">${[byId('a6'),byId('a7'),byId('a9'),byId('a12')].map(card).join('')}</div>
+<p class="note">掲載中の活動・団体はすべて体験用のサンプルです</p></div>`,
+
+time:()=>`<div class="pad">${back()}${say('1時間だけでも大丈夫！<br>空いている時間を教えてね','joy')}
+<div class="panel"><span class="lab">曜日</span><div class="chips">${['平日','土曜日','日曜日'].map(v=>chip('day',v,v)).join('')}</div><span class="lab">時間帯</span><div class="chips">${['午前','午後','夕方'].map(v=>chip('slot',v,v)).join('')}</div><span class="lab">活動できる長さ（この時間以内）</span><div class="chips">${[1,2,3,4].map(v=>chip('h',v,dur(v))).join('')}</div></div>
+<button class="cta" data-go="search">${match().length}件の活動を見る</button></div>`,
+
+search:()=>{const r=match();return `<div class="pad">
+<form id="sf"><input class="field" id="q" placeholder="例：渋谷、環境保護" value="${esc(F.q)}" aria-label="キーワード"></form>
+<div class="chips">${[['beg','初心者歓迎'],['friend','友達OK'],['stu','学生OK'],['online','オンライン']].map(([k,l])=>`<button class="chip" data-t="${k}" aria-pressed="${F[k]}">${l}</button>`).join('')}</div>
+<div class="two"><select class="field" id="area" aria-label="地域"><option value="">すべての地域</option>${[...new Set(A.map(a=>a.area))].map(x=>`<option ${F.area===x?'selected':''}>${x}</option>`).join('')}</select>
+<select class="field" id="cat" aria-label="カテゴリー"><option value="">すべての分野</option>${Object.entries(CAT).map(([k,c])=>`<option value="${k}" ${F.cat===k?'selected':''}>${c[0]}</option>`).join('')}</select></div>
+<div class="row"><h3>${r.length}件の活動</h3><span><button class="link" data-go="time">${[F.day,F.slot,F.h?dur(F.h):''].filter(Boolean).join('・')||'時間で絞る'}</button>　<button class="link" data-act="clear">リセット</button></span></div>
+<div class="list">${r.length?r.map(card).join(''):say('ぴったりの活動がないみたい…<br>条件を減らしてみよう','think')+'<button class="cta" data-act="clear">条件をリセット</button>'}</div></div>`},
+
+detail:()=>{const a=byId(page.id),on=S.applied.includes(a.id);return `<div class="detail tilt" style="position:relative">${art(a)}</div><div class="pad">${back('search','一覧へ')}
+<div><h2>${a.name}</h2><div class="meta">${a.org}（サンプル団体）</div>${tags(a)}</div><div>${DESC[a.cat]}</div>
+<div class="facts">${[['cal','日時',`${md(a.date)}<br>${a.start}〜${end(a)}`],['pin','場所',a.area],['clock','所要時間',dur(a.h)],['people','募集人数',a.cap+'名'],['bag','持ち物',a.bring],['smile','参加条件',(a.stu?'学生OK':'18歳以上')+(a.friend?'<br>複数人OK':'<br>1名ずつ申込')]].map(f=>`<div class="fact tilt">${ic(f[0],20)}<span class="lab">${f[1]}</span><b>${f[2]}</b></div>`).join('')}</div>
+<div class="two"><button class="ghost" data-fav="${a.id}">${S.fav.includes(a.id)?'♥ 保存済み':'♡ 保存'}</button><button class="ghost" data-go="chat" data-id="${a.id}">質問する</button></div>
+${a.friend?'<button class="ghost" data-act="share">友達を誘う（紹介文をコピー）</button>':''}
+${on?'<button class="cta" data-go="history">申込済み・状況を見る</button>':'<button class="cta" data-go="confirm" data-id="'+a.id+'">参加を申し込む</button>'}</div>`},
+
+confirm:()=>{const a=byId(page.id);return `<div class="pad"><button class="back" data-go="detail" data-id="${a.id}">‹ もどる</button><h2>この内容で申し込みますか？</h2><div class="panel"><h3>${a.name}</h3><div>${md(a.date)} ${a.start}〜${end(a)}<br>${a.area}　持ち物：${a.bring}</div></div>
+<label class="panel" style="flex-direction:row"><input type="checkbox" id="ok"><span>未成年の場合は、保護者の同意を得ています（18歳以上の人もチェック）</span></label><button class="cta" data-act="apply">申し込む</button><p class="note">体験版のため、実際の団体には送信されません</p></div>`},
+
+done:()=>`<div class="pad center" style="padding-top:44px">${mascot(S.buddy,'joy',150)}<h2>申し込みできたよ！</h2><div>最初の一歩、ナイス！<br>団体の承認をまちましょう。</div><button class="cta" data-go="history">申込状況を見る</button><button class="link" data-go="home">ホームへ</button><p class="note">体験版のため、実際の団体には送信されていません</p></div>`,
+
+quiz:()=>{const [q,o]=Q[quiz.i];return `<div class="pad"><button class="back" data-act="qback">‹ もどる</button><div class="tube" aria-label="${quiz.i+1}問目／5問"><i style="width:${quiz.i*20}%" data-w="${(quiz.i+1)*20}%"></i></div>${say(`Q${quiz.i+1}/5<br>${q}`,'think')}${o.map((x,i)=>`<button class="opt" data-ans="${i}"><em>${x[0]}</em>${x[1]}</button>`).join('')}</div>`},
+
+result:()=>`<div class="pad center"><button class="flip" data-act="flip" aria-label="診断結果カード。タップで裏返す"><span class="flipin" style="display:block"><span class="side">${mascot(S.buddy,'joy',110)}<span>あなたは…</span><h2>${TYPE[S.type[0]]}タイプ！</h2><small>タップで裏返す</small></span><span class="side b"><h2>おすすめの理由</h2><span>「${Q[0][1].find(x=>x[2]===S.type[0])[1]}」に興味があって、<br>「${Q[1][1].find(x=>x[2]===S.type[1])[1]}」が好きなあなたに<br>合う活動を選びました。</span></span></span></button></div><div class="pad" style="padding-top:0"><h3>おすすめの活動</h3><div class="list">${recommend().map(card).join('')}</div><button class="ghost" data-act="quiz">もう一度診断する</button></div>`,
+
+history:()=>{const hrs=S.log.reduce((s,x)=>s+x.h,0),n=S.log.length,env=S.log.filter(x=>x.c==='env').length;return `<div class="pad"><h2>活動の記録</h2>
+<div class="stats"><div class="stat tilt"><span class="lab">参加回数</span><div><b data-count="${n}">${n}</b> 回</div></div><div class="stat tilt"><span class="lab">累計時間</span><div><b data-count="${hrs}">${hrs}</b> 時間</div></div></div>
+<div class="panel"><h3>バッジ</h3><div class="badges">${[['🌱','初参加',n>=1],['⭐','5回参加',n>=5],['⏰','10時間',hrs>=10],['🌳','環境マスター',env>=5]].map(b=>`<button class="${b[2]?'':'off'}" data-badge="${b[1]}" data-got="${b[2]?1:''}"><i>${b[0]}</i>${b[1]}</button>`).join('')}</div></div>
+<div class="panel"><h3>申込中</h3>${S.applied.length?S.applied.map(id=>{const a=byId(id);return `<div class="item" style="flex-wrap:wrap"><button class="grow" style="text-align:left" data-go="detail" data-id="${id}"><b>${a.name}</b><div class="meta">${md(a.date)} ${a.start}・承認待ち</div></button>${confirmId===id?`<button class="chip" data-cancel="${id}">取り消す</button><button class="chip" data-act="keep">やめる</button>`:`<button class="chip" data-attend="${id}">参加した(体験)</button><button class="link" data-ask="${id}">取消</button>`}</div>`}).join(''):'<div class="meta">まだありません</div><button class="ghost" data-act="all">活動を探す</button>'}</div>
+<div class="panel"><h3>参加した活動</h3>${n?[...S.log].reverse().map(x=>`<div class="item"><span style="color:${CAT[x.c][2]}">${ic(CAT[x.c][1])}</span><span class="grow"><b>${x.n}</b><div class="meta">${md(x.d)}・${x.h}時間${x.s?'・サンプル':''}</div></span></div>`).join(''):'<div class="meta">参加すると、ここに記録されます</div>'}</div></div>`},
+
+mypage:()=>`<div class="pad">${say(`${esc(DB.me)}さん<br>${S.type?TYPE[S.type[0]]+'タイプ':'診断するとタイプがわかるよ'}`,'happy',90)}
+<div class="panel"><h3>相棒を変える</h3><div class="buddies">${Object.entries(BUDDY).map(([k,v])=>`<button class="buddy" data-change="${k}" aria-pressed="${S.buddy===k}">${k==='puru'?slime(78):chibi(k,'happy',58)}${v}</button>`).join('')}</div></div>
+<div class="two"><button class="ghost" data-act="quiz">診断する</button><button class="ghost" data-act="tour">使い方を見る</button></div>
+<h3>お気に入り（${S.fav.length}）</h3><div class="list">${S.fav.length?S.fav.map(id=>card(byId(id))).join(''):'<div class="panel meta">活動の ♡ を押すと保存できます</div>'}</div><button class="cta" data-act="logout">ログアウト</button><button class="link" data-act="delete">このアカウントを削除</button></div>`,
+
+notice:()=>`<div class="pad">${back()}<h2>お知らせ</h2>${S.applied.map(id=>`<button class="big tilt" data-go="detail" data-id="${id}"><span>📅</span><span class="grow"><b>${md(byId(id).date)}に参加予定</b><small>${byId(id).name}</small></span></button>`).join('')}${S.fav.map(id=>`<button class="big tilt" data-go="detail" data-id="${id}"><span>♥</span><span class="grow"><b>保存した活動を募集中</b><small>${byId(id).name}</small></span></button>`).join('')}<button class="big tilt" data-go="detail" data-id="a12"><span>🌱</span><span class="grow"><b>新着の活動</b><small>朝の花壇のお手入れ</small></span></button></div>`,
+
+chat:()=>{const a=byId(page.id),m=S.chats[a.id]||[];return `<div class="pad"><button class="back" data-go="detail" data-id="${a.id}">‹ ${a.name}</button><div class="chat"><div class="msg">こんにちは、${a.org}です。気になることは何でも聞いてください！</div>${m.map((x,i)=>`<div class="msg ${x.me?'me':''} ${newMsg&&i>=m.length-2?'new':''}">${esc(x.t)}</div>`).join('')}</div><div class="chips">${['初めてでも大丈夫？','持ち物は？','友達と行ける？'].map(t=>`<button class="chip" data-send="${t}">${t}</button>`).join('')}</div><form class="composer" id="cf"><input class="field" id="msg" placeholder="メッセージ" aria-label="メッセージ" autocomplete="off"><button class="chip" style="background:var(--blue);color:#fff;flex:none;white-space:nowrap">送信</button></form><p class="note">体験版のため、返信は自動のサンプルです</p></div>`}
+};
+
+/* ---------- 画面切り替え ---------- */
+const NAV=[['home','home','ホーム'],['search','search','検索'],['quiz','spark','診断'],['history','clock','活動履歴'],['mypage','user','マイページ']];
+const TAB={home:0,time:1,search:1,detail:1,confirm:1,chat:1,done:1,quiz:2,result:2,history:3,mypage:4};
+const DEPTH={detail:1,confirm:2,chat:2,done:3};
+let cur=null;
+function chrome(){const login=page.n==='login';$('header').hidden=$('nav').hidden=login;if(login)return;
+const t=TAB[page.n];
+$('#goo').hidden=t===undefined;if(t!==undefined&&$('#goo').dataset.t!==String(t)){$('#goo').dataset.t=t;$('#goo').style.translate=t*100+'% 0';if(!calm)$('#goo i').animate([{scale:'1 1'},{scale:'1.7 .7'},{scale:'.85 1.15'},{scale:'1 1'}],{duration:550})}
+NAV.forEach(([n],i)=>$('#nav-'+n).toggleAttribute('aria-current',false)||(i===t&&$('#nav-'+n).setAttribute('aria-current','page')));
+$('#bell').innerHTML=ic('bell',20)+(S.applied.length||S.fav.length?'<i class="dot"></i>':'')}
+function effects(v){
+v.querySelectorAll('[data-w]').forEach(e=>requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.width=e.dataset.w)));
+if(!calm)v.querySelectorAll('[data-count]').forEach(e=>{const to=+e.dataset.count,t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/900);e.textContent=Math.round(to*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+ringInit(v)}
+function render(){const y=cur.scrollTop,x=[...cur.querySelectorAll('.hscroll')].map(e=>e.scrollLeft);cur.innerHTML=V[page.n]();cur.scrollTop=y;cur.querySelectorAll('.hscroll').forEach((e,i)=>e.scrollLeft=x[i]||0);effects(cur);chrome()}
+function go(n,id,mode){
+const from=page.n,old=cur;
+if(!mode){const a=TAB[from],b=TAB[n],d=(DEPTH[n]||0)-(DEPTH[from]||0);mode=n==='done'?'zoom':d>0?'push':d<0?'pop':a===undefined||b===undefined?'zoom':b>a?'left':b<a?'right':'zoom'}
+page={n,id};confirmId=null;
+if(old){old.inert=true;old.querySelectorAll('[id]').forEach(e=>{if(!e.closest('svg'))e.removeAttribute('id')})}
+cur=document.createElement('div');cur.className='view';cur.innerHTML=V[n]();$('#stage').append(cur);chrome();effects(cur);
+if(!old)return;if(calm){old.remove();return}
+const M={left:[{transform:'translateX(100%) rotateY(-35deg)'},{transform:'translateX(-60%) rotateY(35deg)',opacity:0}],
+right:[{transform:'translateX(-100%) rotateY(35deg)'},{transform:'translateX(60%) rotateY(-35deg)',opacity:0}],
+push:[{transform:'translateX(100%)',borderRadius:'60% 0 0 60%'},{transform:'scale(.86)',opacity:.3}],
+pop:[{transform:'scale(.86)',opacity:.3},{transform:'translateX(100%)',borderRadius:'60% 0 0 60%'}],
+zoom:[{transform:'scale(.7) translateY(60px)',opacity:0},{transform:'scale(1.15)',opacity:0}]}[mode];
+const opt={duration:520,easing:'cubic-bezier(.22,1,.36,1)'},rest={transform:'none',opacity:1,borderRadius:'0'};
+if(mode==='pop')old.style.zIndex=2;
+cur.animate([M[0],rest],opt);old.animate([rest,M[1]],{...opt,fill:'forwards'}).onfinish=()=>old.remove();
+cur.querySelectorAll('.pad>*').forEach((e,i)=>e.animate([{translate:'0 34px',opacity:0},{translate:'0 0',opacity:1}],{duration:480,delay:120+Math.min(i,7)*60,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'backwards'}))}
+function wipe(x,y,mid){if(calm)return mid();busy=true;const a=$('#app'),w=document.createElement('div');w.id='wipe';w.style.left=x+'px';w.style.top=y+'px';a.append(w);
+const big=Math.hypot(a.clientWidth,a.clientHeight)/14;
+w.animate([{transform:'scale(0) rotate(0)'},{transform:`scale(${big}) rotate(120deg)`}],{duration:520,easing:'ease-in',fill:'forwards'}).onfinish=()=>{mid();w.animate([{opacity:1},{opacity:0}],{duration:420,fill:'forwards'}).onfinish=()=>{w.remove();busy=false}}}
+
+/* ---------- 動き ---------- */
+const rel=e=>{const a=$('#app').getBoundingClientRect(),r=e.getBoundingClientRect();return{x:r.left-a.left-$('#app').clientLeft,y:r.top-a.top-$('#app').clientTop,w:r.width,h:r.height}};
+function burst(x,y,chars,n,spread){if(calm)return;for(let i=0;i<n;i++){const p=document.createElement('span');p.className='part';p.textContent=chars[i%chars.length];p.style.color=['#1c86d1','#35b673','#13a8a0','#f0688c','#7fd8ff'][i%5];p.style.fontSize=12+Math.random()*14+'px';$('#app').append(p);
+const a=Math.random()*Math.PI*2,d=spread*(.35+Math.random()*.65);
+p.animate([{transform:`translate(${x}px,${y}px) scale(.3)`,opacity:1},{transform:`translate(${x+Math.cos(a)*d}px,${y+Math.sin(a)*d-40}px) scale(1.2) rotate(${Math.random()*360}deg)`,opacity:1,offset:.65},{transform:`translate(${x+Math.cos(a)*d*1.15}px,${y+Math.sin(a)*d+60}px) scale(.8) rotate(400deg)`,opacity:0}],{duration:800+Math.random()*600,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>p.remove()}}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||calm)return;
+if(b.matches('.cta,.ghost,.chip,.opt,.big,.icbtn')){const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,i=document.createElement('span');i.className='ripple';i.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.append(i);i.animate([{scale:0},{scale:1,opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>i.remove()}
+if(!b.matches('.face,.flip'))b.animate([{scale:'1'},{scale:'1.06 .9'},{scale:'.95 1.06'},{scale:'1.02 .98'},{scale:'1'}],{duration:450})});
+let tilted=null;const untilt=()=>{if(tilted){tilted.classList.remove('live');tilted.style.removeProperty('--rx');tilted.style.removeProperty('--ry');tilted=null}};
+document.addEventListener('pointermove',e=>{const t=!calm&&e.target.closest&&e.target.closest('.tilt');if(t!==tilted)untilt();if(!t)return;tilted=t;const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.classList.add('live');t.style.setProperty('--rx',(0.5-y)*14+'deg');t.style.setProperty('--ry',(x-0.5)*16+'deg');t.style.setProperty('--gx',x*100+'%');t.style.setProperty('--gy',y*100+'%')});
+['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,e=>{if(e.pointerType==='touch')untilt()}));
+let ring={a:0,v:0,drag:null,moved:false,el:null,hold:0};
+function ringInit(v){const el=v.querySelector('#ring');if(!el)return;ring.el=el;
+el.onpointerdown=e=>{ring.drag=e.clientX;ring.start=e.clientX;ring.moved=false;ring.v=0};
+el.onpointermove=e=>{if(ring.drag===null)return;const d=e.clientX-ring.drag;if(Math.abs(e.clientX-ring.start)>6&&!ring.moved){ring.moved=true;el.setPointerCapture(e.pointerId)}ring.a+=d*.5;ring.v=d*.5;ring.drag=e.clientX};
+el.onpointerup=el.onpointercancel=()=>{ring.drag=null;ring.hold=performance.now()+2500}}
+(function spin(t){if(ring.el&&ring.el.isConnected){const d=ring.el.firstElementChild;if(ring.drag===null){ring.a+=ring.v;ring.v*=.93;if(!calm&&t>ring.hold&&!ring.el.matches(':hover,:focus-within'))ring.a-=.18}d.style.transform=`translateZ(-128px) rotateY(${ring.a}deg)`;[...d.children].forEach((f,i)=>{const c=Math.cos((ring.a+i*45)*Math.PI/180);f.style.opacity=.35+.65*Math.max(0,c);f.style.pointerEvents=c>.5?'auto':'none'})}requestAnimationFrame(spin)})(0);
+
+/* ---------- チュートリアル ---------- */
+const STEPS=[[null,'ようこそ！<br>ぼくは<b>ぷるん</b>。<br>使い方を案内するね。'],['#t-time','空いている<b>曜日と時間</b>から活動を探せるよ。'],['#t-quiz','何をしたいか迷ったら<b>5問の診断</b>！'],['#t-ring','指で<b>くるっと回して</b>ジャンルを選んでね。'],['#nav-history','参加した記録と<b>バッジ</b>はここ。'],[null,'準備OK！<br>最初の一歩を踏み出そう！']];
+let step=0;
+function tour(){$('#tour')?.remove();step=0;const t=document.createElement('div');t.id='tour';t.setAttribute('role','dialog');t.setAttribute('aria-label','使い方ガイド');t.innerHTML='<div id="hole" style="left:50%;top:40%;width:0;height:0"></div><div id="coach"></div>';$('#app').append(t);lock(true);showStep()}
+const lock=on=>['header','#stage','nav'].forEach(q=>$(q).inert=on);
+function showStep(){const t=$('#tour');if(!t)return;const [sel,text]=STEPS[step],hole=$('#hole'),c=$('#coach'),H=$('#app').clientHeight;
+c.innerHTML=`<div class="say">${slime(86,step===STEPS.length-1?'joy':'happy')}<div class="bubble">${text}</div></div><div class="row"><button class="link" data-act="endtour">スキップ</button><span class="lab">${step+1} / ${STEPS.length}</span><button class="cta" data-act="next">${step===STEPS.length-1?'はじめる':'次へ'}</button></div>`;
+const el=sel&&$(sel);
+if(el&&cur.contains(el))cur.scrollTop+=el.getBoundingClientRect().top-cur.getBoundingClientRect().top-12;
+if(el){const r=rel(el);Object.assign(hole.style,{left:r.x-4+'px',top:r.y-4+'px',width:r.w+8+'px',height:r.h+8+'px'});c.style.top=(r.y+r.h+16+c.offsetHeight<H?r.y+r.h+16:Math.max(12,r.y-c.offsetHeight-16))+'px'}
+else{Object.assign(hole.style,{left:'50%',top:'30%',width:'0px',height:'0px'});c.style.top=(H-c.offsetHeight)/2+'px'}
+c.querySelector('.cta').focus({preventScroll:true})}
+function endTour(){$('#tour')?.remove();lock(false);S.toured=true;save();cur.scrollTo({top:0,behavior:'smooth'})}
+
+/* ---------- ログイン ---------- */
+function enter(name,from){const r=rel(from);wipe(r.x+r.w/2,r.y+r.h/2,()=>{DB.me=name;S=DB.users[name].data;save();F=blank();$('#goo').dataset.t='';go('home',null,'zoom');if(!S.toured)setTimeout(()=>{if(S&&page.n==='home')tour()},700)})}
+function submitAuth(){const n=$('#un').value.trim(),p=$('#pin').value.trim(),err=t=>{$('#err').textContent=t;if(!calm)$('#af').animate({translate:['0','-10px','9px','-6px','4px','0']},400)};
+if(!n)return err('ニックネームを入れてね');if(!/^\d{4}$/.test(p))return err('暗証番号は数字4けたで入れてね');
+const u=Object.hasOwn(DB.users,n)?DB.users[n]:null;
+if(auth.tab==='new'){if(u||n==='ゲスト'||n==='__proto__')return err('その名前は使えません。別の名前にしてね');DB.users[n]={pin:p,data:fresh(auth.buddy)}}
+else if(!u||u.pin!==p)return err('ニックネームか暗証番号がちがいます');
+enter(n,$('#go'))}
+
+let tt;function toast(t){let e=$('#toast');e?.remove();e=document.createElement('div');e.id='toast';e.setAttribute('role','status');e.textContent=t;$('#app').append(e);clearTimeout(tt);tt=setTimeout(()=>e.remove(),2600)}
+function send(text){const a=byId(page.id),m=S.chats[a.id]||=[];m.push({me:1,t:text});
+const r=/持ち物|もちもの/.test(text)?`持ち物は「${a.bring}」です。`:/友達|友だち/.test(text)?(a.friend?'はい、お友達と一緒に参加できます！':'この活動は1名ずつの申し込みです。'):/初め|はじめ/.test(text)?(a.beg?'大丈夫です！当日スタッフがサポートします。':'経験者向けの活動です。'):'ありがとうございます。担当者が確認してお返事します。';
+m.push({t:r});save();newMsg=true;render();newMsg=false;cur.scrollTo({top:1e6,behavior:'smooth'})}
+function typed(){const n=$('#un')?.value,p=$('#pin')?.value;render();if($('#un')){$('#un').value=n;$('#pin').value=p}}
+
+$('#app').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;const d=b.dataset;
+if(d.act==='next'){if(++step<STEPS.length)return showStep();const r=rel(b);burst(r.x,r.y,['●','★','♥','◆'],36,170);return endTour()}
+if(d.act==='endtour')return endTour();
+if(b.id==='go'){e.preventDefault();return submitAuth()}
+if(d.tab){auth.tab=d.tab;return render()}
+if(d.buddy){auth.buddy=d.buddy;return typed()}
+if(d.act==='guest'){if(!DB.users['ゲスト'])DB.users['ゲスト']={data:{...fresh(auth.buddy),log:SAMPLE.map(x=>({...x}))}};return enter('ゲスト',b)}
+if(d.go)return go(d.go,d.id);
+if(d.turn){ring.v=+d.turn*3.15;ring.hold=performance.now()+4000;return}
+if(d.change){S.buddy=d.change;save();return render()}
+if(d.fav){const i=S.fav.indexOf(d.fav),r=rel(b);i<0?S.fav.push(d.fav):S.fav.splice(i,1);save();render();if(i<0)burst(r.x+r.w/2-6,r.y+r.h/2-10,['♥'],14,70);return toast(i<0?'お気に入りに保存しました':'お気に入りから外しました')}
+if(d.cat){if(ring.moved){ring.moved=false;return}F=blank();F.cat=d.cat;return go('search')}
+if(d.f){const v=d.f==='h'?+d.v:d.v;F[d.f]=F[d.f]===v?blank()[d.f]:v;render();const s=cur.querySelector(`[data-f="${d.f}"][data-v="${d.v}"]`);if(!calm)s.animate({scale:['.7','1.18','1']},{duration:380});return}
+if(d.t){F[d.t]=!F[d.t];return render()}
+if(d.ans!==undefined){b.classList.add('sel');busy=true;const r=rel(b);burst(r.x+30,r.y+r.h/2,['●'],10,60);
+return setTimeout(()=>{busy=false;if(page.n!=='quiz')return;quiz.ans[quiz.i]=Q[quiz.i][1][+d.ans][2];if(quiz.i<4){quiz.i++;return go('quiz',null,'left')}S.type=[...quiz.ans];save();go('result',null,'zoom');burst($('#app').clientWidth/2,200,['●','★','◆'],40,190)},320)}
+if(d.badge){if(!calm)b.querySelector('i').animate({transform:['rotateY(0)','rotateY(720deg)']},{duration:900,easing:'ease-out'});return toast(d.got?`「${d.badge}」を獲得しています`:`「${d.badge}」はまだ未獲得です`)}
+if(d.send)return send(d.send);
+if(d.ask){confirmId=d.ask;return render()}
+if(d.cancel){S.applied=S.applied.filter(x=>x!==d.cancel);confirmId=null;save();render();return toast('申し込みを取り消しました')}
+if(d.attend){const a=byId(d.attend),r=rel(b);S.applied=S.applied.filter(x=>x!==a.id);S.log.push({n:a.name,d:a.date,h:a.h,c:a.cat});save();render();burst(r.x+40,r.y,['★','●','🌱'],28,140);return toast('活動を記録しました')}
+switch(d.act){
+case'quiz':quiz={i:0,ans:[]};return go('quiz');
+case'qback':if(quiz.i){quiz.i--;return go('quiz',null,'right')}return go('home');
+case'result':return go('result');
+case'flip':b.classList.toggle('on');return;
+case'all':F=blank();return go('search');
+case'friends':F=blank();F.friend=true;return go('search');
+case'clear':F=blank();return render();
+case'keep':confirmId=null;return render();
+case'tour':go('home');return void setTimeout(()=>{if(page.n==='home')tour()},650);
+case'apply':{if(!$('#ok').checked)return toast('チェックを入れてから申し込んでね');S.applied.push(page.id);save();go('done');const w=$('#app').clientWidth;[0,350,700].forEach((t,i)=>setTimeout(()=>{if(page.n==='done')burst(w*[.5,.25,.75][i],180,['●','★','♥','◆'],34,180)},t));return}
+case'share':{const a=byId(page.id),t=`一緒にボランティアに行かない？「${a.name}」${md(a.date)} ${a.start}〜 ${a.area}（Volunteer Finder）`;const no=()=>toast('コピーできませんでした：'+t);try{navigator.clipboard.writeText(t).then(()=>toast('コピーしました。LINEなどに貼ってね'),no)}catch(x){no()}return}
+case'logout':{const r=rel(b);return wipe(r.x+r.w/2,r.y,()=>{DB.me=null;save();S=null;auth.tab='in';go('login',null,'zoom')})}
+case'delete':{if(!d.sure){b.dataset.sure=1;b.textContent='もう一度押すと削除します';return}delete DB.users[DB.me];DB.me=null;save();S=null;auth.tab='new';return go('login',null,'zoom')}
+}});
+$('#app').addEventListener('submit',e=>{e.preventDefault();if(busy)return;if(e.target.id==='af')submitAuth();else if(e.target.id==='sf'){F.q=$('#q').value;render()}else{const t=$('#msg').value.trim();if(t){send(t);$('#msg').focus()}}});
+$('#app').addEventListener('change',e=>{const k=e.target.id;if(k==='area'||k==='cat'){F[k]=e.target.value;render()}else if(k==='q'&&F.q!==e.target.value){F.q=e.target.value;setTimeout(()=>{if(page.n==='search')render()},150)}});
+
+$('#hlogo').innerHTML=logo(32);
+$('nav').insertAdjacentHTML('beforeend',NAV.map(([n,i,l])=>`<button id="nav-${n}" ${n==='quiz'?'data-act="quiz"':`data-go="${n}"`}><span>${ic(i)}</span>${l}</button>`).join(''));
+if(DB.me&&DB.users[DB.me]){S=DB.users[DB.me].data;page.n='home'}
+go(page.n);
+if(S&&!S.toured)setTimeout(tour,500);
+</script>
+</body>
+</html>
